@@ -1,0 +1,5 @@
+- feature-neon.jpg: Photo by Gam-Ol on Pixabay (https://pixabay.com/photos/research-mechanical-technical-plan-4170441/)
+- feature-interface.jpg: Photo by TayebMEZAHDIA on Pixabay (https://pixabay.com/photos/computer-laptop-notebook-technology-3174729/)
+- work-dashboard.jpg: Photo by Lalmch on Pixabay (https://pixabay.com/photos/computer-summary-chart-business-767776/)
+- work-product.jpg: Photo by tomekwalecki on Pixabay (https://pixabay.com/photos/headband-sport-sports-training-4432090/)
+- work-bot.jpg: Photo by LoboStudioHamburg on Pixabay (https://pixabay.com/photos/internet-whatsapp-smartphone-3113279/)

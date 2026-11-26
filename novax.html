@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaX — تجربه‌ای که هنوز منتظرش بودی</title>
+<meta name="description" content="NovaX استودیوی محصول دیجیتال؛ طراحی و ساخت وب‌سایت‌ها و رابط‌های نسل ۲۰۲۶.">
+<style>
+@font-face{font-family:'Vazirmatn';src:url('/public/fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('/public/fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('/public/fonts/Vazirmatn-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+</style>
+<style>
+  /* ---------- Tokens ---------- */
+  :root{
+    --bg:#0B0714;
+    --bg-soft:#120C20;
+    --surface:rgba(255,255,255,.045);
+    --surface-strong:rgba(255,255,255,.08);
+    --text:#EDE9F7;
+    --heading:#F2EEFF;
+    --muted:#A79FC4;
+    --accent:#7C5CFF;
+    --accent-2:#31D0FF;
+    --accent-soft:rgba(124,92,255,.16);
+    --border:rgba(237,233,247,.12);
+    --border-strong:rgba(237,233,247,.22);
+    --font: 'Vazirmatn', system-ui, sans-serif;
+    --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:40px; --sp-6:64px; --sp-7:104px;
+    --r-1:10px; --r-2:16px;
+    --shadow-1:0 8px 30px rgba(4,2,12,.55);
+    --shadow-2:0 24px 70px rgba(4,2,12,.65);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:var(--r-1)}
+
+  .container{width:min(1160px,100% - var(--sp-4)*2);margin-inline:auto}
+  section{position:relative;padding-block:var(--sp-7)}
+  h1,h2,h3{color:var(--heading);line-height:1.25;font-weight:900}
+  h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.02em}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:var(--sp-2);
+    color:var(--accent-2);font-size:.8rem;font-weight:700;letter-spacing:.14em;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:2px}
+  .lead{color:var(--muted);max-width:60ch;font-size:1.05rem}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- پس‌زمینهٔ پویا ---------- */
+  #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .glow{position:fixed;border-radius:50%;filter:blur(110px);opacity:.5;z-index:0;pointer-events:none;will-change:transform}
+  .glow-1{width:520px;height:520px;background:radial-gradient(circle,rgba(124,92,255,.5),transparent 65%);top:-160px;left:-140px;animation:drift 22s var(--ease) infinite alternate}
+  .glow-2{width:460px;height:460px;background:radial-gradient(circle,rgba(49,208,255,.34),transparent 65%);bottom:-180px;right:-120px;animation:drift 26s var(--ease) infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(70px,50px)}}
+  main,header.site,footer{position:relative;z-index:1}
+
+  /* ---------- هدر ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:rgba(11,7,20,.72);
+    border-bottom:1px solid var(--border);
+    transition:box-shadow .3s var(--ease);
+  }
+  header.site.scrolled{box-shadow:var(--shadow-1)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:var(--sp-4)}
+  .logo{display:flex;align-items:center;gap:var(--sp-2);font-weight:900;font-size:1.25rem;color:var(--heading)}
+  .logo-mark{
+    width:36px;height:36px;border-radius:var(--r-1);display:grid;place-items:center;
+    background:conic-gradient(from 210deg,var(--accent),var(--accent-2),var(--accent));
+    box-shadow:0 0 18px rgba(124,92,255,.55);
+  }
+  .logo-mark svg{width:20px;height:20px;stroke:#fff}
+  .nav-links{display:flex;gap:var(--sp-5);list-style:none;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:.95rem;padding:6px 2px;position:relative;transition:color .2s var(--ease)}
+  .nav-links a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s var(--ease);border-radius:2px}
+  .nav-links a:hover,.nav-links a.active{color:var(--heading)}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:var(--sp-3)}
+  .burger{display:none;background:none;border:1px solid var(--border-strong);border-radius:var(--r-1);width:44px;height:44px;cursor:pointer;color:var(--heading);align-items:center;justify-content:center}
+  .mobile-menu{display:none;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) var(--sp-4);border-top:1px solid var(--border);background:rgba(11,7,20,.95)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:12px 8px;border-radius:var(--r-1);color:var(--muted);font-weight:500}
+  .mobile-menu a:hover{background:var(--surface-strong);color:var(--heading)}
+
+  /* ---------- دکمه‌ها ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+    min-height:48px;padding:12px var(--sp-4);border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:.98rem;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--accent),#9D7BFF 55%,var(--accent-2));color:#fff;box-shadow:0 8px 26px rgba(124,92,255,.45)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(124,92,255,.6)}
+  .btn-primary:active{transform:translateY(0) scale(.98)}
+  .btn-ghost{background:var(--surface);border-color:var(--border-strong);color:var(--heading);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:var(--surface-strong);border-color:var(--accent);transform:translateY(-2px)}
+  .btn-ghost:active{transform:scale(.98)}
+  .btn svg{width:18px;height:18px;stroke:currentColor}
+
+  /* ---------- هیرو ---------- */
+  .hero{min-height:calc(100svh - 72px);display:flex;align-items:center;padding-block:var(--sp-6);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-6);align-items:center}
+  .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.03em;margin-block:var(--sp-3) var(--sp-4)}
+  .hero h1 .grad{
+    background:linear-gradient(110deg,var(--accent),var(--accent-2) 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-actions{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-5)}
+  .hero-visual{
+    position:relative;aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,rgba(124,92,255,.35),rgba(11,7,20,.2) 60%);
+    display:grid;place-items:center;
+  }
+  .orb{
+    width:72%;aspect-ratio:1;border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),transparent 42%),
+      conic-gradient(from 120deg,#1A1033,#3A1E8F,#7C5CFF,#31D0FF,#1A1033);
+    box-shadow:0 0 80px rgba(124,92,255,.5),inset 0 0 60px rgba(0,0,0,.5);
+    animation:spin 18s linear infinite;
+  }
+  .orb-ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed var(--border-strong);animation:spin 40s linear infinite reverse}
+  .orb-ring.two{inset:-6%;border:1px solid var(--border);animation-duration:60s}
+  .orb-badge{
+    position:absolute;background:rgba(18,12,32,.85);border:1px solid var(--border-strong);
+    backdrop-filter:blur(12px);border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:700;color:var(--heading);
+    box-shadow:var(--shadow-1);white-space:nowrap;
+  }
+  .orb-badge b{color:var(--accent-2)}
+  .b1{top:8%;right:2%}.b2{bottom:14%;left:0}.b3{bottom:-4%;right:14%}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- کارت شیشه‌ای ---------- */
+  .glass{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:var(--shadow-1);position:relative;overflow:hidden;
+    transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .glass::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s var(--ease);pointer-events:none;
+    background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(124,92,255,.16),transparent 45%);
+  }
+  .glass:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.45);box-shadow:0 18px 50px rgba(124,92,255,.18)}
+  .glass:hover::before{opacity:1}
+
+  .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+  .intro-card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3)}
+  .icon-chip{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent-soft),rgba(49,208,255,.12));
+    border:1px solid var(--border-strong);
+  }
+  .icon-chip svg{width:24px;height:24px;stroke:var(--accent-2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .intro-card h3{font-size:1.15rem}
+  .intro-card p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- ویژگی‌ها ---------- */
+  .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:center;margin-top:var(--sp-6)}
+  .feature-row:nth-child(even) .feature-media{order:-1}
+  .feature-media{position:relative;border-radius:var(--r-2);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-2)}
+  .feature-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+  .feature-media::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(124,92,255,.25),transparent 55%,rgba(49,208,255,.14))}
+  .feature-copy h3{font-size:1.5rem;margin-block:var(--sp-2) var(--sp-3)}
+  .check-list{list-style:none;display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .check-list li{display:flex;gap:var(--sp-2);align-items:flex-start;color:var(--muted);font-size:.97rem}
+  .check-list svg{width:20px;height:20px;stroke:var(--accent-2);flex:none;margin-top:4px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bar-track{height:8px;border-radius:99px;background:rgba(237,233,247,.08);overflow:hidden;margin-top:var(--sp-2)}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width 1.2s var(--ease);box-shadow:0 0 12px rgba(124,92,255,.6)}
+  .meter{margin-top:var(--sp-3)}
+  .meter .row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-weight:500}
+  .meter .row b{color:var(--heading)}
+
+  /* ---------- نمونه‌کار ---------- */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin-top:var(--sp-6)}
+  .work-card{border-radius:var(--r-2);overflow:hidden;border:1px solid var(--border);background:var(--surface);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);cursor:pointer;text-align:right}
+  .work-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(124,92,255,.5);box-shadow:0 20px 55px rgba(124,92,255,.22)}
+  .work-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .work-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .work-card:hover .work-media img{transform:scale(1.06)}
+  .work-tag{position:absolute;top:12px;right:12px;background:rgba(11,7,20,.8);border:1px solid var(--border-strong);backdrop-filter:blur(8px);border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:700;color:var(--accent-2)}
+  .work-body{padding:var(--sp-4);display:flex;flex-direction:column;gap:6px}
+  .work-body h3{font-size:1.05rem}
+  .work-body p{color:var(--muted);font-size:.88rem}
+  .work-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:var(--sp-4);background:rgba(6,3,14,.8);backdrop-filter:blur(8px)}
+  .work-modal.open{display:grid}
+  .work-modal .box{width:min(560px,100%);background:var(--bg-soft);border:1px solid var(--border-strong);border-radius:var(--r-2);box-shadow:var(--shadow-2);overflow:hidden}
+  .work-modal img{width:100%;aspect-ratio:16/8;object-fit:cover}
+  .work-modal .body{padding:var(--sp-4)}
+  .modal-close{position:absolute;top:18px;left:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);background:rgba(18,12,32,.9);color:var(--heading);font-size:1.2rem;cursor:pointer}
+  .modal-close:hover{border-color:var(--accent)}
+
+  /* ---------- آمار ---------- */
+  .stats-band{background:linear-gradient(120deg,rgba(124,92,255,.14),rgba(49,208,255,.08));border-block:1px solid var(--border)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+  .stat{padding:var(--sp-5);text-align:center;border-radius:var(--r-2)}
+  .stat .value{font-size:clamp(2rem,4.5vw,3rem);font-weight:900;color:var(--heading);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .stat .value span{color:var(--accent-2)}
+  .stat .label{color:var(--muted);font-size:.92rem;margin-top:4px}
+
+  /* ---------- تماس ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);align-items:start}
+  form.contact{padding:var(--sp-5);display:grid;gap:var(--sp-3)}
+  .field{display:grid;gap:6px}
+  .field label{font-size:.9rem;font-weight:700;color:var(--heading)}
+  .field input,.field textarea{
+    background:rgba(11,7,20,.6);border:1px solid var(--border-strong);border-radius:var(--r-1);
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:.95rem;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+  .field .err{color:#FF7B9C;font-size:.8rem;min-height:1em}
+  .form-note{font-size:.9rem;color:var(--accent-2);font-weight:700;min-height:1.2em}
+  .contact-info{display:grid;gap:var(--sp-3)}
+  .contact-info .glass{padding:var(--sp-4);display:flex;gap:var(--sp-3);align-items:center}
+  .contact-info h3{font-size:1.05rem}
+  .contact-info p{color:var(--muted);font-size:.9rem;direction:ltr;text-align:right}
+
+  /* ---------- فوتر ---------- */
+  footer.site{border-top:1px solid var(--border);padding-block:var(--sp-6) var(--sp-4);background:linear-gradient(180deg,transparent,rgba(124,92,255,.07))}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--sp-5)}
+  .footer-grid p{color:var(--muted);font-size:.92rem;max-width:38ch;margin-top:var(--sp-2)}
+  .footer-grid h4{color:var(--heading);font-size:.95rem;margin-bottom:var(--sp-2)}
+  .footer-grid ul{list-style:none;display:grid;gap:8px}
+  .footer-grid ul a{color:var(--muted);font-size:.9rem;transition:color .2s var(--ease)}
+  .footer-grid ul a:hover{color:var(--accent-2)}
+  .footer-bottom{margin-top:var(--sp-5);padding-top:var(--sp-3);border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+
+  /* ---------- حرکت هنگام اسکرول ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+
+  /* ---------- ریسپانسیو ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero .lead{margin-inline:auto}
+    .hero-actions{justify-content:center}
+    .hero-visual{margin-block-start:var(--sp-5)}
+    .cards-3,.work-grid{grid-template-columns:repeat(2,1fr)}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .feature-row{grid-template-columns:1fr;gap:var(--sp-4)}
+    .feature-row:nth-child(even) .feature-media{order:0}
+    .contact-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .nav-links,.nav-cta .btn{display:none}
+    .burger{display:inline-flex}
+    .cards-3,.work-grid,.stats-grid,.footer-grid{grid-template-columns:1fr}
+    .orb-badge{display:none}
+    section{padding-block:var(--sp-6)}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="glow glow-1" aria-hidden="true"></div>
+<div class="glow glow-2" aria-hidden="true"></div>
+
+<!-- ================= هدر ================= -->
+<header class="site">
+  <div class="container nav">
+    <a href="#hero" class="logo" aria-label="NovaX — صفحه اصلی">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20 20 4M4 4h7v7M20 20h-7v-7"/></svg>
+      </span>
+      NovaX
+    </a>
+    <nav aria-label="ناوبری اصلی">
+      <ul class="nav-links">
+        <li><a href="#about">معرفی</a></li>
+        <li><a href="#features">ویژگی‌ها</a></li>
+        <li><a href="#work">نمونه‌کار</a></li>
+        <li><a href="#stats">آمار</a></li>
+        <li><a href="#contact">تماس</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">شروع همکاری</a>
+      <a href="#contact" class="btn btn-primary">ورود به تجربه</a>
+      <button class="burger" id="burger" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="ناوبری موبایل">
+    <a href="#about">معرفی</a>
+    <a href="#features">ویژگی‌ها</a>
+    <a href="#work">نمونه‌کار</a>
+    <a href="#stats">آمار</a>
+    <a href="#contact">تماس</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= هیرو ================= -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">وب‌سایت نسل ۲۰۲۶</span>
+        <h1>تجربه‌ای که <span class="grad">هنوز منتظرش بودی</span></h1>
+        <p class="lead">یک تک‌صفحهٔ شیشه‌ای با نورپردازی نئونی، پس‌زمینهٔ ذره‌ای زنده و انیمیشن‌های نرم اسکرول — همه در یک فایل HTML خالص، بدون هیچ فریم‌ورکی.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            ورود به تجربه
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+          </a>
+          <a href="#work" class="btn btn-ghost">دیدن نمونه‌کارها</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb-ring"></div>
+        <div class="orb-ring two"></div>
+        <div class="orb"></div>
+        <span class="orb-badge b1">سرعت <b>۹۸/۱۰۰</b></span>
+        <span class="orb-badge b2">ریسپانسیو کامل</span>
+        <span class="orb-badge b3">بدون فریم‌ورک</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= معرفی ================= -->
+  <section id="about">
+    <div class="container">
+      <span class="eyebrow reveal">چرا NovaX؟</span>
+      <h2 class="reveal" style="margin-block:12px 16px">چیزی بین طراحی و مهندسی</h2>
+      <p class="lead reveal">ما محصول می‌سازیم، نه فقط صفحه. هر بخش از این سایت هم نمونه‌ای زنده از همان استاندارد است.</p>
+      <div class="cards-3" style="margin-top:var(--sp-5)">
+        <article class="glass intro-card reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <h3>سرعت در تولید</h3>
+          <p>نمونهٔ اولیهٔ قابل کلیک در ۴۸ ساعت اول آماده می‌شود؛ بدون اتلاف وقت روی ابزارهای اضافه.</p>
+        </article>
+        <article class="glass intro-card reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h4"/></svg></span>
+          <h3>دقیق در جزئیات</h3>
+          <p>از کنتراست رنگ‌ها تا ترتیب فوکوس کیبورد؛ همه‌چیز بر اساس استانداردهای دسترس‌پذیری چک می‌شود.</p>
+        </article>
+        <article class="glass intro-card reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
+          <h3>سبک در اجرا</h3>
+          <p>بدون فریم‌ورک و وابستگی سنگین؛ همین صفحه‌ای که می‌بینید زیر ۱۰۰ کیلوبایت کد است.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ویژگی‌ها ================= -->
+  <section id="features">
+    <div class="container">
+      <span class="eyebrow reveal">ویژگی‌ها</span>
+      <h2 class="reveal" style="margin-block:12px 16px">ساخته‌شده برای آینده</h2>
+
+      <div class="feature-row">
+        <div class="feature-media reveal">
+          <img src="/public/stock/feature-neon.jpg" alt="شبکهٔ نورانی زمین در فضای دیجیتال" width="1200" height="750" loading="lazy">
+        </div>
+        <div class="feature-copy reveal">
+          <h3>نورپردازی زنده و پس‌زمینهٔ ذره‌ای</h3>
+          <p class="lead">پس‌زمینهٔ صفحه با بوم Canvas ذرات متحرک می‌سازد و هاله‌های نئونی آرام جابه‌جا می‌شوند؛ همه با ترجیح کاهش‌حرکت رعایت‌شده.</p>
+          <div class="meter">
+            <div class="row"><span>عملکرد انیمیشن</span><b class="num">۹۸٪</b></div>
+            <div class="bar-track"><div class="bar-fill" data-w="98"></div></div>
+          </div>
+          <div class="meter">
+            <div class="row"><span>سازگاری موبایل</span><b class="num">۱۰۰٪</b></div>
+            <div class="bar-track"><div class="bar-fill" data-w="100"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-media reveal">
+          <img src="/public/stock/feature-interface.jpg" alt="دستگاه و رابط دیجیتال با نور بنفش" width="1200" height="750" loading="lazy">
+        </div>
+        <div class="feature-copy reveal">
+          <h3>دسترس‌پذیری و تعامل واقعی</h3>
+          <p class="lead">هیچ دکمه‌ای نمایشی نیست؛ منو، مودال نمونه‌کار، شمارنده‌ها و فرم تماس همه واقعاً کار می‌کنند و با کیبورد هم در دسترس‌اند.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>پیمایش با کیبورد و حلقهٔ فوکوس مشخص</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>اعتبارسنجی زندهٔ فرم با حفظ ورودی کاربر</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>پشتیبانی از prefers-reduced-motion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= نمونه‌کار ================= -->
+  <section id="work">
+    <div class="container">
+      <span class="eyebrow reveal">نمونه‌کار</span>
+      <h2 class="reveal" style="margin-block:12px 16px">پروژه‌هایی که می‌سازیم</h2>
+      <p class="lead reveal">روی هر کارت بزنید تا جزئیات پروژه باز شود.</p>
+      <div class="work-grid">
+        <button class="work-card reveal" data-title="داشبورد تحلیلی Orion" data-desc="پنل داده‌محور با ۱۲ نمودار زنده، نقش‌های کاربری و گزارش‌گیری بلادرنگ برای تیم‌های محصول." data-img="/public/stock/work-dashboard.jpg">
+          <span class="work-media"><img src="/public/stock/work-dashboard.jpg" alt="نمای داشبورد تحلیلی Orion" width="800" height="600" loading="lazy"><span class="work-tag">داشبورد</span></span>
+          <span class="work-body"><h3>داشبورد تحلیلی Orion</h3><p>پنل داده‌محور برای تیم‌های محصول</p></span>
+        </button>
+        <button class="work-card reveal" data-title="فروشگاه نئونی Lumen" data-desc="تجربهٔ خرید تک‌صفحه‌ای با جست‌وجوی زنده، سبد خرید و پرداخت سه‌مرحله‌ای؛ نرخ تبدیل ۳.۸٪." data-img="/public/stock/work-product.jpg">
+          <span class="work-media"><img src="/public/stock/work-product.jpg" alt="کالای فروشگاه نئونی Lumen" width="800" height="600" loading="lazy"><span class="work-tag">فروشگاهی</span></span>
+          <span class="work-body"><h3>فروشگاه نئونی Lumen</h3><p>تجربهٔ خرید تک‌صفحه‌ای با نرخ تبدیل ۳.۸٪</p></span>
+        </button>
+        <button class="work-card reveal" data-title="ربات پشتیبانی Pulsar" data-desc="ربات تلگرامی پشتیبانی با اتصال به پایگاه‌داده، تیکتینگ و پاسخ خودکار؛ پاسخگویی زیر ۲ ثانیه." data-img="/public/stock/work-bot.jpg">
+          <span class="work-media"><img src="/public/stock/work-bot.jpg" alt="نمای ربات پشتیبانی Pulsar" width="800" height="600" loading="lazy"><span class="work-tag">اتوماسیون</span></span>
+          <span class="work-body"><h3>ربات پشتیبانی Pulsar</h3><p>تیکتینگ و پاسخ خودکار زیر ۲ ثانیه</p></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= آمار ================= -->
+  <section class="stats-band" id="stats">
+    <div class="container stats-grid">
+      <div class="stat glass reveal"><div class="value num"><span data-count="128">۰</span>+</div><div class="label">پروژهٔ تحویل‌شده</div></div>
+      <div class="stat glass reveal"><div class="value num"><span data-count="96">۰</span>٪</div><div class="label">رضایت مشتریان</div></div>
+      <div class="stat glass reveal"><div class="value num"><span data-count="42">۰</span></div><div class="label">متخصص فعال تیم</div></div>
+      <div class="stat glass reveal"><div class="value num"><span data-count="7">۰</span> سال</div><div class="label">سابقهٔ ساخت محصول</div></div>
+    </div>
+  </section>
+
+  <!-- ================= تماس ================= -->
+  <section id="contact">
+    <div class="container">
+      <span class="eyebrow reveal">تماس</span>
+      <h2 class="reveal" style="margin-block:12px 16px">بیایید پروژهٔ شما را شروع کنیم</h2>
+      <div class="contact-grid" style="margin-top:var(--sp-5)">
+        <form class="glass contact reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">نام شما</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="مثلاً مهدی رضایی">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="email">ایمیل</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" dir="ltr">
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="msg">دربارهٔ پروژه</label>
+            <textarea id="msg" name="msg" rows="4" required placeholder="چه چیزی می‌خواهید بسازیم؟"></textarea>
+            <span class="err" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">ارسال پیام</button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+        <div class="contact-info">
+          <div class="glass reveal">
+            <span class="icon-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div><h3>ایمیل</h3><p>hello@novax.studio</p></div>
+          </div>
+          <div class="glass reveal">
+            <span class="icon-chip"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><h3>دفتر</h3><p>تهران، ایران</p></div>
+          </div>
+          <div class="glass reveal">
+            <span class="icon-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+            <div><h3>وب و شبکه‌ها</h3><p>novax.studio — @novax</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- مودال نمونه‌کار -->
+<div class="work-modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" id="modalClose" aria-label="بستن">✕</button>
+  <div class="box">
+    <img id="modalImg" src="" alt="" width="1200" height="600">
+    <div class="body">
+      <h3 id="modalTitle"></h3>
+      <p class="lead" id="modalDesc" style="margin-top:8px;font-size:.95rem"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= فوتر ================= -->
+<footer class="site">
+  <div class="container footer-grid">
+    <div>
+      <a href="#hero" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20 20 4M4 4h7v7M20 20h-7v-7"/></svg></span>NovaX</a>
+      <p>استودیوی محصول دیجیتال؛ طراحی و ساخت رابط‌های نسل ۲۰۲۶ — سریع، سبک و دقیق.</p>
+    </div>
+    <div>
+      <h4>بخش‌ها</h4>
+      <ul>
+        <li><a href="#about">معرفی</a></li>
+        <li><a href="#features">ویژگی‌ها</a></li>
+        <li><a href="#work">نمونه‌کار</a></li>
+        <li><a href="#contact">تماس</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>خدمات</h4>
+      <ul>
+        <li><a href="#contact">طراحی رابط کاربری</a></li>
+        <li><a href="#contact">توسعهٔ فرانت‌اند</a></li>
+        <li><a href="#contact">داشبورد و پنل مدیریت</a></li>
+        <li><a href="#contact">ربات و اتوماسیون</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© ۲۰۲۶ NovaX Studio — همهٔ حقوق محفوظ است.</span>
+    <span>ساخته‌شده با HTML، CSS و JavaScript خالص</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- ذرات پس‌زمینه ---------- */
+  var canvas = document.getElementById("particles");
+  var ctx = canvas.getContext("2d");
+  var parts = [];
+  function resize(){
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+  }
+  function seed(){
+    parts = [];
+    var n = Math.min(90, Math.floor(innerWidth / 14));
+    for(var i=0;i<n;i++){
+      parts.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.8 + .6,
+        vx: (Math.random()-.5)*.25,
+        vy: -(Math.random()*.35 + .08),
+        hue: Math.random() > .5 ? "124,92,255" : "49,208,255",
+        a: Math.random()*.5 + .25
+      });
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.y < -10){ p.y = canvas.height+10; p.x = Math.random()*canvas.width; }
+      if(p.x < -10) p.x = canvas.width+10;
+      if(p.x > canvas.width+10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = "rgba("+p.hue+","+p.a+")";
+      ctx.shadowColor = "rgba("+p.hue+",.9)";
+      ctx.shadowBlur = 8;
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(tick);
+  }
+  resize(); seed();
+  if(!reduceMotion){ requestAnimationFrame(tick); } else {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  addEventListener("resize", function(){ resize(); seed(); }, {passive:true});
+
+  /* ---------- هدر: سایه هنگام اسکرول + لینک فعال ---------- */
+  var header = document.querySelector("header.site");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var sections = ["about","features","work","stats","contact"].map(function(id){ return document.getElementById(id); });
+  addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", scrollY > 10);
+    var current = "";
+    for(var i=0;i<sections.length;i++){
+      if(sections[i] && sections[i].getBoundingClientRect().top < innerHeight*0.4) current = sections[i].id;
+    }
+    links.forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === "#"+current);
+    });
+  }, {passive:true});
+
+  /* ---------- منوی موبایل ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+  document.addEventListener("click", function(e){
+    if(!menu.contains(e.target) && !burger.contains(e.target) && menu.classList.contains("open")){
+      menu.classList.remove("open"); burger.setAttribute("aria-expanded","false");
+    }
+  });
+
+  /* ---------- ظاهرشدن با اسکرول + نوارها و شمارنده‌ها ---------- */
+  function toFa(n){
+    return String(n).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; });
+  }
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(reduceMotion){ el.textContent = toFa(target); return; }
+    var start = null, dur = 1600;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.textContent = toFa(Math.round(target*eased));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counted = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll(".bar-fill").forEach(function(b){
+        b.style.width = b.getAttribute("data-w") + "%";
+      });
+      if(!counted && en.target.closest(".stats-band")){
+        counted = true;
+        en.target.closest(".stats-band").querySelectorAll("[data-count]").forEach(animateCount);
+      }
+      io.unobserve(en.target);
+    });
+  }, {threshold:.18});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* ---------- درخشش دنبال‌کنندهٔ موس روی کارت‌ها ---------- */
+  document.querySelectorAll(".glass").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, {passive:true});
+  });
+
+  /* ---------- مودال نمونه‌کار ---------- */
+  var modal = document.getElementById("workModal");
+  var lastFocus = null;
+  function openModal(card){
+    lastFocus = card;
+    document.getElementById("modalTitle").textContent = card.getAttribute("data-title");
+    document.getElementById("modalDesc").textContent = card.getAttribute("data-desc");
+    var img = document.getElementById("modalImg");
+    img.src = card.getAttribute("data-img");
+    img.alt = card.getAttribute("data-title");
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modalClose").focus();
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll(".work-card").forEach(function(c){
+    c.addEventListener("click", function(){ openModal(c); });
+  });
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  /* ---------- فرم تماس: اعتبارسنجی زنده ---------- */
+  var form = document.getElementById("contactForm");
+  var note = document.getElementById("formNote");
+  function setErr(input, msg){
+    var err = input.parentElement.querySelector(".err");
+    err.textContent = msg || "";
+    input.style.borderColor = msg ? "#FF7B9C" : "";
+  }
+  function validate(input){
+    var v = input.value.trim();
+    if(input.id === "name") return v.length >= 3 ? "" : "نام باید حداقل ۳ حرف باشد.";
+    if(input.id === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "ایمیل معتبر وارد کنید.";
+    if(input.id === "msg") return v.length >= 10 ? "" : "متن پیام باید حداقل ۱۰ حرف باشد.";
+    return "";
+  }
+  ["name","email","msg"].forEach(function(id){
+    var input = document.getElementById(id);
+    input.addEventListener("blur", function(){ if(input.value.trim()) setErr(input, validate(input)); });
+    input.addEventListener("input", function(){ if(input.parentElement.querySelector(".err").textContent) setErr(input, validate(input)); });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true, firstBad = null;
+    ["name","email","msg"].forEach(function(id){
+      var input = document.getElementById(id);
+      var msg = validate(input);
+      setErr(input, msg);
+      if(msg){ ok = false; firstBad = firstBad || input; }
+    });
+    if(!ok){ firstBad.focus(); note.textContent = ""; return; }
+    note.textContent = "✓ پیام شما ثبت شد؛ تا ۲۴ ساعت آینده پاسخ می‌دهیم.";
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
